@@ -52,7 +52,7 @@ class TestStakeLifecycleFixtures(unittest.TestCase):
         self.assertEqual(r["balances"]["withdrawable_lamports"], 0)
         self.assertTrue(r["authorities"]["staker"]["can_deactivate"])
 
-    def test_04_stake_activating_partial_warmup_simd0093(self) -> None:
+    def test_04_stake_activating_partial_warmup_new_rate(self) -> None:
         r = self._load("04_stake_activating_partial_warmup.json")
         self.assertTrue(r["ok"])
         self.assertEqual(r["lifecycle_phase"], "activating")

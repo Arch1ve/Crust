@@ -12,7 +12,7 @@
 | `01_uninitialized.json` | devnet | `uninitialized` | 0 | 0 | PASS (`ok: true`) |
 | `02_initialized_unlocked.json` | devnet | `initialized` | 0 | 5,002,282,880 | PASS (`ok: true`) |
 | `03_stake_activating_epoch0.json` | devnet | `activating` | 0 | 0 | PASS (`ok: true`) |
-| `04_stake_activating_partial_warmup.json` | mainnet-beta | `activating` (SIMD-0093 9% cap) | 4,500,000,000 | 0 | PASS (`ok: true`) |
+| `04_stake_activating_partial_warmup.json` | mainnet-beta | `activating` (`NEW_WARMUP_COOLDOWN_RATE` 9% cap) | 4,500,000,000 | 0 | PASS (`ok: true`) |
 | `05_stake_active_earning.json` | mainnet-beta | `active` | 10,000,000,000 | 50,000,000 | PASS (`ok: true`) |
 | `06_stake_deactivating_cooldown.json` | devnet | `deactivating` | 10,000,000,000 | 50,000,000 | PASS (`ok: true`) |
 | `07_stake_deactivated_withdrawable.json` | devnet | `deactivated` | 0 | 10,052,282,880 | PASS (`ok: true`) |
@@ -31,4 +31,5 @@ python3 research/defai/defai-01/stake_lifecycle.py --all-fixtures > /dev/null
 
 - **Unit tests:** 15/15 passed (`OK`).
 - **Static safety check:** confirmed zero network, RPC, wallet, or signing imports in `stake_lifecycle.py`.
-- **Limitations:** Models native `StakeStateV2` JSON-parsed fixtures and `StakeHistory` warmup/cooldown math offline; does not deserialize raw bincode account bytes or execute against a live Solana RPC/validator.
+- **Model-Only Limitations:** Lifecycle warmup, cooldown, effective-stake, and withdrawable-lamport outputs are offline model-only estimates computed from fictional local fixtures. They do not query live `StakeHistory` sysvar state, do not deserialize raw bincode account bytes, and do not model reward accrual, validator delinquency/commission, slashing, or split/merge transitions. Not suitable for live staking or financial decisions.
+- **AI Disclosure:** Authored with AI assistance and reviewed locally; all checks (`py_compile`, `unittest`, fixture replay, and `sha256sum -c SHA256SUMS`) were executed and observed directly.

@@ -25,9 +25,9 @@ DEFAULT_CUSTODIAN = "11111111111111111111111111111111"
 ALLOWED_CLUSTERS = ("localnet", "devnet", "testnet", "mainnet-beta")
 SUPPORTED_STATE_TYPES = ("uninitialized", "initialized", "stake", "rewardsPool")
 U64_MAX = (1 << 64) - 1
-SIMD_0093_WARMUP_COOLDOWN_RATE = 0.09
+NEW_WARMUP_COOLDOWN_RATE = 0.09
 LEGACY_WARMUP_COOLDOWN_RATE = 0.25
-ALLOWED_RATES = (SIMD_0093_WARMUP_COOLDOWN_RATE, LEGACY_WARMUP_COOLDOWN_RATE)
+ALLOWED_RATES = (NEW_WARMUP_COOLDOWN_RATE, LEGACY_WARMUP_COOLDOWN_RATE)
 
 
 def canonical_sha256(obj: Any) -> str:
@@ -403,7 +403,7 @@ def evaluate_stake_account(fixture: dict[str, Any]) -> dict[str, Any]:
     delegated_stake = delegation.get("stake")
     activation_epoch = delegation.get("activation_epoch")
     deactivation_epoch = delegation.get("deactivation_epoch", U64_MAX)
-    rate = delegation.get("warmup_cooldown_rate", SIMD_0093_WARMUP_COOLDOWN_RATE)
+    rate = delegation.get("warmup_cooldown_rate", NEW_WARMUP_COOLDOWN_RATE)
     credits_observed = stake_obj.get("credits_observed", 0)
 
     if not isinstance(voter, str) or not voter:
